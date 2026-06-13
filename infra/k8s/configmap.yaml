@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ecommerce-config
+  namespace: ecommerce
+  labels:
+    app: ecommerce
+data:
+  APP_ENV: "production"
+  GIN_MODE: "release"
+  LOG_LEVEL: "info"
+  LOG_FORMAT: "json"
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_USER: "ecommerce"
+  DB_SSLMODE: "disable"
+  DB_MAX_CONNS: "25"
+  DB_MIN_CONNS: "5"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+  KAFKA_BROKERS: "kafka-service:9092"
+  OTEL_ENDPOINT: "jaeger-service:4317"
+  JWT_ACCESS_TTL: "15"
+  JWT_REFRESH_TTL: "7"
+  SERVER_READ_TIMEOUT: "15s"
+  SERVER_WRITE_TIMEOUT: "15s"
+  SERVER_IDLE_TIMEOUT: "60s"
